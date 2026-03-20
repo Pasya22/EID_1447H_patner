@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid Mubarak — Untukmu, Cintaku 🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #D4A017;
+  --gold2: #F0C040;
+  --gold3: #FFE082;
+  --gold-glow: rgba(212,160,23,0.55);
+  --copper: #B87333;
+  --dark: #0a1f12;
+  --dark2: #071810;
+  --dark3: #04110a;
+  --marble: #0d2016;
+  --cream: #FFF8E7;
+  --warm: #FFD580;
+  --orange-glow: rgba(255,140,40,0.18);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark3);
+  color: var(--cream);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  min-height: 100vh;
+}
+body.unlocked {
+  overflow-y: auto;
+}
+
+/* ============ MARBLE TEXTURE OVERLAY ============ */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:0;
+  opacity:0.6;
+}
+
+/* ============ STARS CANVAS ============ */
+#stars {
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index: 9000;
+}
+
+/* ============ PAGE SECTIONS ============ */
+section { position:relative; z-index:2; }
+
+
+/* ================================================================
+   COVER PAGE
+   ================================================================ */
+#cover {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* transition for slide-up exit */
+  transition: transform 1.1s cubic-bezier(0.77, 0, 0.18, 1),
+              opacity   0.9s ease;
+}
+
+/* dark marble bg */
+#cover-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 100% 80% at 50% 110%, rgba(212,160,23,.13) 0%, transparent 65%),
+    linear-gradient(165deg, #0e2318 0%, #071510 55%, #030e08 100%);
+  z-index: 0;
+}
+/* marble veins */
+#cover-bg::before {
+  content:'';
+  position:absolute; inset:0;
+  background-image:
+    repeating-linear-gradient(108deg, transparent 0px, transparent 110px, rgba(255,255,255,.013) 111px, transparent 112px),
+    repeating-linear-gradient(72deg,  transparent 0px, transparent 190px, rgba(255,255,255,.008) 191px, transparent 192px);
+}
+/* soft radial glow in center */
+#cover-bg::after {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(212,160,23,.06) 0%, transparent 70%);
+}
+
+/* === slide up & fade on open === */
+#cover.opening {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- cover crescent moons ---- */
+.cv-moon {
+  position: absolute;
+  top: clamp(6px, 3vh, 36px);
+  z-index: 3;
+}
+.cv-moon.l { left:  clamp(-8px, 1vw, 12px); animation: moonSway  5s ease-in-out infinite; }
+.cv-moon.r { right: clamp(-8px, 1vw, 12px); transform: scaleX(-1); animation: moonSwayR 5s ease-in-out infinite; }
+
+@keyframes moonSway  { 0%,100%{ transform: translateY(0) rotate(-3deg); } 50%{ transform: translateY(-11px) rotate(3deg); } }
+@keyframes moonSwayR { 0%,100%{ transform: scaleX(-1) translateY(0) rotate(-3deg); } 50%{ transform: scaleX(-1) translateY(-11px) rotate(3deg); } }
+
+/* ---- cover lantern groups ---- */
+.cv-lantern-group {
+  position: absolute;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  gap: clamp(4px, 1.5vw, 14px);
+  align-items: flex-start;
+  pointer-events: none;
+}
+.cv-lantern-group.l { left:  clamp(50px, 10vw, 160px); }
+.cv-lantern-group.r { right: clamp(50px, 10vw, 160px); }
+
+.cv-hang {
+  display: flex; flex-direction: column; align-items: center;
+  animation: sway 4s ease-in-out infinite;
+}
+.cv-hang:nth-child(2){ animation-delay:-1.3s; margin-top: clamp(8px,2.5vw,30px); }
+.cv-hang:nth-child(3){ animation-delay:-2.6s; margin-top: clamp(4px,1.5vw,16px); }
+
+.cv-chain {
+  width: 1.5px;
+  background: linear-gradient(180deg, #7A5010, var(--gold));
+}
+
+/* ---- cover star ornaments ---- */
+.cv-star {
+  position: absolute;
+  color: var(--gold2);
+  animation: starTwinkle 2.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 5px var(--gold-glow));
+}
+
+/* ---- cover inner content ---- */
+.cv-inner {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 clamp(20px, 6vw, 60px);
+  animation: coverFadeIn 1.3s ease forwards;
+}
+@keyframes coverFadeIn {
+  from { opacity:0; transform: translateY(28px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+.cv-topline {
+  width: clamp(100px, 28vw, 240px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold2), transparent);
+  margin-bottom: clamp(14px, 3vh, 26px);
+}
+
+.cv-bismillah {
+  font-size: clamp(20px, 5vw, 42px);
+  color: var(--gold2);
+  direction: rtl;
+  line-height: 1.5;
+  text-shadow: 0 0 30px rgba(212,160,23,.55);
+  margin-bottom: clamp(8px, 2vh, 16px);
+  letter-spacing: .04em;
+}
+
+.cv-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(11px, 1.8vw, 15px);
+  letter-spacing: .35em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: clamp(8px, 2vh, 16px);
+  opacity: .85;
+}
+
+.cv-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(34px, 10vw, 94px);
+  font-weight: 700;
+  color: var(--gold2);
+  line-height: 1.0;
+  text-shadow:
+    0 0 50px rgba(212,160,23,.9),
+    0 0 100px rgba(212,160,23,.4),
+    0 4px 24px rgba(0,0,0,.9);
+  letter-spacing: .03em;
+  margin-bottom: clamp(6px, 1.5vh, 12px);
+}
+
+.cv-year {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(14px, 2.8vw, 24px);
+  color: rgba(255,248,231,.7);
+  letter-spacing: .1em;
+  margin-bottom: clamp(10px, 2.5vh, 20px);
+}
+
+.cv-divider {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: clamp(10px, 2.5vh, 20px);
+}
+.cv-divider .dl { width: clamp(28px,6vw,80px); height:1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.cv-divider .dr { background: linear-gradient(90deg, var(--gold), transparent); }
+.cv-divider .dg { color: var(--gold2); font-size: 13px; }
+
+.cv-to {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(14px, 2.4vw, 22px);
+  color: var(--gold3);
+  margin-bottom: clamp(10px, 2vh, 18px);
+}
+
+.cv-botline {
+  width: clamp(100px, 28vw, 240px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold2), transparent);
+  margin-bottom: clamp(22px, 5vh, 44px);
+}
+
+/* ---- CTA (tap to open) ---- */
+#cv-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cv-ring {
+  width:  clamp(62px, 12vw, 86px);
+  height: clamp(62px, 12vw, 86px);
+  border-radius: 50%;
+  border: 1.5px solid rgba(212,160,23,.5);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  animation: ringPulse 2.4s ease-in-out infinite;
+  transition: transform .18s ease;
+}
+.cv-ring:active { transform: scale(.91); }
+
+.cv-ring::before {
+  content:'';
+  position:absolute; inset:-9px;
+  border-radius:50%;
+  border:1px solid rgba(212,160,23,.2);
+  animation: ringPulse 2.4s ease-in-out infinite .4s;
+}
+.cv-ring::after {
+  content:'';
+  position:absolute; inset:-18px;
+  border-radius:50%;
+  border:1px solid rgba(212,160,23,.1);
+  animation: ringPulse 2.4s ease-in-out infinite .8s;
+}
+
+@keyframes ringPulse {
+  0%,100% { transform: scale(1);    opacity: .9; }
+  50%      { transform: scale(1.09); opacity: .45; }
+}
+
+.cv-icon {
+  font-size: clamp(22px, 4.5vw, 36px);
+  animation: iconFloat 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(212,160,23,.7));
+}
+@keyframes iconFloat {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+
+.cv-cta-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(12px, 2vw, 16px);
+  color: rgba(212,160,23,.75);
+  letter-spacing: .2em;
+}
+
+.cv-swipe-hint {
+  font-size: 11px;
+  letter-spacing: .2em;
+  color: rgba(255,248,231,.3);
+  text-transform: uppercase;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* ================================================================
+   MAIN CONTENT — hidden until cover opens
+   ================================================================ */
+#main-content {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .9s ease .4s;
+}
+#main-content.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: clamp(40px, 8vh, 90px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dark marble bg gradient */
+.hero-bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(212,160,23,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 100% 80% at 50% 50%, rgba(10,31,18,0.0) 0%, var(--dark3) 100%),
+    linear-gradient(170deg, #0e2318 0%, #071510 50%, #030e08 100%);
+  z-index:0;
+}
+
+/* marble vein lines */
+.hero-bg::after {
+  content:'';
+  position:absolute; inset:0;
+  background-image:
+    repeating-linear-gradient(105deg, transparent 0px, transparent 120px, rgba(255,255,255,0.012) 121px, transparent 122px),
+    repeating-linear-gradient(75deg, transparent 0px, transparent 200px, rgba(255,255,255,0.008) 201px, transparent 202px);
+}
+
+/* ---- MOSQUE SVG illustration ---- */
+.mosque-wrap {
+  position:absolute;
+  bottom:0; left:50%;
+  transform:translateX(-50%);
+  width:min(820px, 95vw);
+  z-index:3;
+  animation: mosqueRise 1.8s cubic-bezier(0.22,1,0.36,1) forwards;
+  opacity:0;
+}
+@keyframes mosqueRise {
+  from { opacity:0; transform:translateX(-50%) translateY(60px); }
+  to   { opacity:1; transform:translateX(-50%) translateY(0); }
+}
+
+/* ---- GROUND GLOW ---- */
+.ground-glow {
+  position:absolute;
+  bottom:-20px; left:50%;
+  transform:translateX(-50%);
+  width:80%;
+  height:120px;
+  background:radial-gradient(ellipse at center, rgba(212,160,23,0.22) 0%, transparent 70%);
+  z-index:2;
+  filter:blur(10px);
+}
+
+/* ---- CRESCENT MOONS ---- */
+.moon-left, .moon-right {
+  position:absolute;
+  top: clamp(10px, 4vh, 50px);
+  z-index:4;
+  animation: moonFloat 5s ease-in-out infinite;
+}
+.moon-left  { left:  clamp(-10px, 1vw, 20px); animation-delay:0s; }
+.moon-right { right: clamp(-10px, 1vw, 20px); transform:scaleX(-1); animation-delay:-2.5s; }
+
+@keyframes moonFloat {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50%      { transform: translateY(-12px) rotate(3deg); }
+}
+.moon-right { animation: moonFloatR 5s ease-in-out infinite; }
+@keyframes moonFloatR {
+  0%,100% { transform: scaleX(-1) translateY(0) rotate(-3deg); }
+  50%      { transform: scaleX(-1) translateY(-12px) rotate(3deg); }
+}
+
+/* ---- HANGING LANTERNS ---- */
+.lantern-group {
+  position:absolute;
+  top:0; z-index:4;
+  display:flex; gap:clamp(4px,1.5vw,16px);
+  align-items:flex-start;
+  pointer-events:none;
+}
+.lantern-group.left  { left: clamp(60px, 12vw, 180px); }
+.lantern-group.right { right: clamp(60px, 12vw, 180px); }
+
+.hang-lantern {
+  display:flex; flex-direction:column; align-items:center;
+  animation: sway 4s ease-in-out infinite;
+}
+.hang-lantern:nth-child(2) { animation-delay:-1.3s; margin-top:clamp(8px,2vw,28px); }
+.hang-lantern:nth-child(3) { animation-delay:-2.6s; margin-top:clamp(4px,1vw,14px); }
+
+@keyframes sway {
+  0%,100% { transform: rotate(-4deg); }
+  50%      { transform: rotate(4deg); }
+}
+
+.hang-chain {
+  width:2px;
+  height:clamp(18px,4vw,50px);
+  background: linear-gradient(180deg, #8B6914, var(--gold));
+  border-radius:1px;
+  position:relative;
+}
+.hang-chain::before {
+  content:'●';
+  position:absolute; top:-6px; left:50%;
+  transform:translateX(-50%);
+  font-size:8px; color:var(--gold2);
+}
+
+/* Star ornaments near lanterns */
+.star-ornament {
+  position:absolute;
+  color: var(--gold2);
+  font-size:clamp(10px,2vw,18px);
+  animation: starTwinkle 2.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px var(--gold-glow));
+}
+@keyframes starTwinkle {
+  0%,100% { opacity:0.5; transform:scale(1) rotate(0deg); }
+  50%      { opacity:1; transform:scale(1.3) rotate(20deg); }
+}
+
+/* ---- HERO TEXT AREA ---- */
+.hero-text {
+  position:relative;
+  z-index:5;
+  text-align:center;
+  padding: 0 clamp(16px,5vw,60px);
+}
+
+.hero-top-label {
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:clamp(12px,2vw,17px);
+  color: var(--gold2);
+  letter-spacing:0.35em;
+  margin-bottom:12px;
+  opacity:0;
+  animation: fadeSlideUp 1s ease forwards 0.3s;
+}
+
+.hero-title {
+  font-family:'Cinzel Decorative', serif;
+  font-size: clamp(32px, 8vw, 88px);
+  font-weight:700;
+  color: var(--gold2);
+  line-height:1.05;
+  text-shadow:
+    0 0 40px rgba(212,160,23,0.8),
+    0 0 80px rgba(212,160,23,0.4),
+    0 4px 20px rgba(0,0,0,0.8);
+  opacity:0;
+  animation: fadeSlideUp 1.2s ease forwards 0.5s;
+  letter-spacing:0.04em;
+}
+
+.hero-sub {
+  font-family:'Playfair Display', serif;
+  font-style:italic;
+  font-size:clamp(14px, 2.5vw, 22px);
+  color: rgba(255,248,231,0.75);
+  margin-top:12px;
+  letter-spacing:0.08em;
+  opacity:0;
+  animation: fadeSlideUp 1s ease forwards 0.8s;
+}
+
+.hero-divider {
+  display:flex; align-items:center; justify-content:center; gap:14px;
+  margin: 22px auto;
+  opacity:0;
+  animation: fadeSlideUp 1s ease forwards 1s;
+}
+.hero-divider .hline {
+  height:1px; width:clamp(30px,7vw,90px);
+  background:linear-gradient(90deg,transparent,var(--gold));
+}
+.hero-divider .hline.r { background:linear-gradient(90deg,var(--gold),transparent); }
+.hero-divider .gem { color:var(--gold2); font-size:14px; }
+
+.hero-name {
+  font-family:'Playfair Display', serif;
+  font-style:italic;
+  font-size:clamp(16px,3vw,26px);
+  color: var(--gold3);
+  opacity:0;
+  animation: fadeSlideUp 1s ease forwards 1.2s;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity:0; transform:translateY(22px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.scroll-down {
+  position:absolute;
+  bottom:20px; left:50%;
+  transform:translateX(-50%);
+  z-index:6;
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  color:var(--gold);
+  font-size:11px; letter-spacing:0.25em; text-transform:uppercase;
+  opacity:0;
+  animation: scrollBounce 2s ease-in-out infinite 2s, fadeIn .8s forwards 2s;
+}
+@keyframes scrollBounce {
+  0%,100% { transform:translateX(-50%) translateY(0); }
+  50%      { transform:translateX(-50%) translateY(8px); }
+}
+@keyframes fadeIn { to { opacity:1; } }
+
+/* ============================================================
+   LETTER SECTION
+   ============================================================ */
+.letter-section {
+  background: linear-gradient(180deg, var(--dark3) 0%, #071a0e 100%);
+  padding: clamp(60px,12vh,130px) clamp(20px,6vw,60px);
+}
+
+.section-inner {
+  max-width:700px;
+  margin:0 auto;
+}
+
+.frame-box {
+  border:1px solid rgba(212,160,23,0.2);
+  padding: clamp(28px,5vw,60px);
+  position:relative;
+  background: rgba(255,248,231,0.025);
+  backdrop-filter:blur(6px);
+}
+.frame-box::before { content:''; position:absolute; top:10px;left:10px; width:22px;height:22px; border-top:2px solid var(--gold);border-left:2px solid var(--gold); opacity:.45; }
+.frame-box::after  { content:''; position:absolute; bottom:10px;right:10px; width:22px;height:22px; border-bottom:2px solid var(--gold);border-right:2px solid var(--gold); opacity:.45; }
+
+.section-tag {
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  color:var(--gold);
+  font-size:clamp(12px,1.8vw,15px);
+  letter-spacing:0.25em;
+  display:block; margin-bottom:18px;
+}
+
+.letter-heading {
+  font-family:'Playfair Display', serif;
+  font-size:clamp(24px,5vw,44px);
+  color:var(--gold2);
+  line-height:1.2;
+  margin-bottom:30px;
+}
+.letter-heading em { font-style:italic; color:var(--warm); }
+
+.letter-p {
+  font-size:clamp(15px,2vw,19px);
+  color:rgba(255,248,231,0.78);
+  line-height:1.95;
+  margin-bottom:18px;
+}
+.letter-p strong { color:var(--gold3); font-weight:600; }
+
+.letter-sign {
+  margin-top:36px;
+  text-align:right;
+  font-family:'Playfair Display', serif;
+  font-style:italic;
+  font-size:clamp(16px,2.5vw,24px);
+  color:var(--gold);
+}
+.letter-sign small {
+  display:block;
+  font-family:'Cormorant Garamond', serif;
+  font-style:normal;
+  font-size:11px;
+  letter-spacing:0.25em;
+  color:rgba(255,248,231,0.35);
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+
+/* ============================================================
+   AYAT SECTION
+   ============================================================ */
+.ayat-section {
+  background: #071a0e;
+  padding: clamp(60px,10vh,110px) clamp(24px,6vw,80px);
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.ayat-section::before {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(212,160,23,0.05) 0%, transparent 70%);
+  pointer-events:none;
+}
+.ayat-section::after {
+  content:'';
+  position:absolute; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(212,160,23,0.06)' stroke-width='1'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40Z'/%3E%3Cpath d='M40 10 L70 40 L40 70 L10 40Z'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;
+}
+
+.ayat-arabic {
+  font-size:clamp(26px,5.5vw,54px);
+  color:var(--gold2);
+  direction:rtl;
+  line-height:1.9;
+  text-shadow:0 0 30px rgba(212,160,23,0.35);
+  margin-bottom:22px;
+  position:relative; z-index:1;
+}
+.ayat-tr {
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:clamp(14px,2.2vw,20px);
+  color:rgba(255,248,231,0.65);
+  max-width:560px; margin:0 auto 10px;
+  line-height:1.75;
+  position:relative; z-index:1;
+}
+.ayat-ref {
+  font-family:'Cormorant Garamond', serif;
+  font-size:12px; letter-spacing:0.25em;
+  color:var(--gold); opacity:.7;
+  text-transform:uppercase;
+  position:relative; z-index:1;
+}
+
+/* ============================================================
+   WISHES CARDS
+   ============================================================ */
+.wishes-section {
+  background:linear-gradient(180deg, #071a0e 0%, var(--dark3) 100%);
+  padding: clamp(60px,10vh,110px) clamp(20px,5vw,60px);
+}
+.wishes-label {
+  text-align:center;
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:clamp(11px,1.6vw,14px);
+  letter-spacing:0.4em;
+  color:var(--gold);
+  margin-bottom:48px;
+  text-transform:uppercase;
+}
+.wishes-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+  gap:18px;
+  max-width:920px; margin:0 auto;
+}
+.w-card {
+  background:rgba(212,160,23,0.04);
+  border:1px solid rgba(212,160,23,0.14);
+  padding:30px 24px;
+  text-align:center;
+  transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+  cursor:default;
+  position:relative;
+  overflow:hidden;
+}
+.w-card::before {
+  content:'';
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse at 50% 0%, rgba(212,160,23,0.08) 0%, transparent 70%);
+  opacity:0; transition:opacity .35s;
+}
+.w-card:hover { transform:translateY(-5px); border-color:rgba(212,160,23,0.4); box-shadow:0 10px 40px rgba(212,160,23,0.08); }
+.w-card:hover::before { opacity:1; }
+.w-icon { font-size:34px; margin-bottom:14px; display:block; filter:drop-shadow(0 0 10px rgba(212,160,23,0.4)); }
+.w-title { font-family:'Playfair Display',serif; font-size:clamp(15px,2vw,19px); color:var(--gold2); margin-bottom:8px; }
+.w-desc  { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(13px,1.7vw,15px); color:rgba(255,248,231,0.5); line-height:1.7; }
+
+/* ============================================================
+   COUNTDOWN
+   ============================================================ */
+.countdown-section {
+  background: #04110a;
+  padding: clamp(60px,10vh,110px) clamp(20px,5vw,60px);
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.countdown-section::before {
+  content:'';
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 100%, rgba(212,160,23,0.07) 0%, transparent 70%);
+  pointer-events:none;
+}
+.cd-title {
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:clamp(18px,3.2vw,30px);
+  color:var(--gold2); margin-bottom:44px;
+  position:relative; z-index:1;
+}
+.cd-wrap {
+  display:flex; justify-content:center; gap:clamp(8px,2.5vw,28px); flex-wrap:wrap;
+  position:relative; z-index:1;
+}
+.cd-box { text-align:center; min-width:clamp(64px,11vw,96px); }
+.cd-num {
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(36px,7.5vw,70px);
+  color:var(--gold);
+  line-height:1;
+  text-shadow:0 0 30px rgba(212,160,23,0.5);
+}
+.cd-lbl { font-size:10px; letter-spacing:0.28em; text-transform:uppercase; color:rgba(255,248,231,0.35); margin-top:8px; font-family:'Cormorant Garamond',serif; }
+.cd-sep { font-family:'Cinzel Decorative',serif; font-size:clamp(36px,7.5vw,70px); color:rgba(212,160,23,0.3); line-height:1; align-self:flex-start; }
+.cd-done { font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(18px,3vw,28px); color:var(--gold2); position:relative; z-index:1; }
+
+/* ============================================================
+   CLOSING
+   ============================================================ */
+.closing-section {
+  background: linear-gradient(180deg, #04110a 0%, #071a0e 100%);
+  padding: clamp(80px,14vh,150px) clamp(20px,6vw,60px);
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.closing-section::before {
+  content:'';
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse 90% 70% at 50% 50%, rgba(212,160,23,0.05) 0%, transparent 70%);
+  pointer-events:none;
+}
+.closing-section::after {
+  content:'';
+  position:absolute;
+  top:0; left:50%; transform:translateX(-50%);
+  width:min(700px,90%); height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold),transparent);
+}
+.closing-main {
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(28px,8vw,82px);
+  color:var(--gold2);
+  line-height:1.05;
+  text-shadow:0 0 60px rgba(212,160,23,0.4);
+  position:relative; z-index:1;
+}
+.closing-main em {
+  display:block; font-style:italic;
+  font-family:'Playfair Display',serif;
+  font-size:0.42em; color:var(--cream); font-weight:400;
+  margin-top:6px; letter-spacing:0.04em;
+}
+.closing-sub {
+  font-style:italic;
+  font-size:clamp(15px,2.2vw,21px);
+  color:rgba(255,248,231,0.6);
+  max-width:500px; margin:28px auto 44px;
+  line-height:1.75;
+  position:relative; z-index:1;
+}
+.btn-love {
+  display:inline-block;
+  padding:14px 44px;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(13px,1.8vw,16px);
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  cursor:pointer;
+  background:transparent;
+  transition:all .3s ease;
+  position:relative; z-index:1;
+}
+.btn-love:hover { background:var(--gold); color:var(--dark3); }
+
+.bottom-line {
+  position:absolute;
+  bottom:0; left:50%; transform:translateX(-50%);
+  width:min(700px,90%); height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold),transparent);
+}
+
+/* ============================================================
+   HEARTS RAIN
+   ============================================================ */
+#hearts-rain {
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index:9999;
+  display:none;
+  overflow:hidden;
+}
+.h-particle {
+  position:absolute;
+  top:-60px;
+  animation:hFall linear forwards;
+  opacity:0;
+}
+@keyframes hFall {
+  0%   { transform:translateY(0) rotate(-20deg); opacity:0; }
+  8%   { opacity:1; }
+  92%  { opacity:.8; }
+  100% { transform:translateY(108vh) rotate(20deg); opacity:0; }
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+.reveal {
+  opacity:0; transform:translateY(28px);
+  transition:opacity .9s ease, transform .9s ease;
+}
+.reveal.on { opacity:1; transform:translateY(0); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:600px) {
+  .lantern-group.left  { left:  clamp(4px,2vw,16px); }
+  .lantern-group.right { right: clamp(4px,2vw,16px); }
+  .cv-lantern-group.l  { left:  clamp(4px,2vw,16px); }
+  .cv-lantern-group.r  { right: clamp(4px,2vw,16px); }
+  .frame-box { padding:22px 16px; }
+  .wishes-grid { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:400px) {
+  .wishes-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================================================================
+     GLOBAL SVG DEFS — persistent, never removed
+     ================================================================ -->
+<svg width="0" height="0" style="position:absolute;pointer-events:none;overflow:hidden">
+  <defs>
+    <radialGradient id="moonGrad" cx="35%" cy="35%">
+      <stop offset="0%"   stop-color="#F0C040"/>
+      <stop offset="60%"  stop-color="#B87333"/>
+      <stop offset="100%" stop-color="#7A4F1A"/>
+    </radialGradient>
+    <filter id="moonGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <pattern id="moonLattice" patternUnits="userSpaceOnUse" width="16" height="16">
+      <path d="M8 0 L16 8 L8 16 L0 8Z" fill="none" stroke="rgba(255,200,60,.22)" stroke-width=".8"/>
+    </pattern>
+    <radialGradient id="lg1" cx="50%" cy="40%">
+      <stop offset="0%"   stop-color="#FFF0A0"/>
+      <stop offset="50%"  stop-color="#D4A017"/>
+      <stop offset="100%" stop-color="#7A4F1A"/>
+    </radialGradient>
+    <filter id="lglow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+</svg>
+
+<!-- Stars canvas (always on) -->
+<canvas id="stars"></canvas>
+
+<!-- Hearts rain -->
+<div id="hearts-rain"></div>
+
+<!-- ================================================================
+     COVER PAGE
+     ================================================================ -->
+<div id="cover">
+  <div id="cover-bg"></div>
+  <!-- LEFT CRESCENT -->
+  <div class="cv-moon l">
+    <svg viewBox="0 0 160 160" style="width:clamp(68px,13vw,145px);height:auto">
+      <path d="M80 10 A60 60 0 1 1 80 150 A40 40 0 1 0 80 10Z" fill="url(#moonGrad)" filter="url(#moonGlow)"/>
+      <path d="M80 10 A60 60 0 1 1 80 150 A40 40 0 1 0 80 10Z" fill="url(#moonLattice)" opacity=".6"/>
+      <polygon points="80,4 82,10 88,10 83,14 85,20 80,16 75,20 77,14 72,10 78,10" fill="#FFE082" opacity=".9"/>
+    </svg>
+  </div>
+  <!-- RIGHT CRESCENT -->
+  <div class="cv-moon r">
+    <svg viewBox="0 0 160 160" style="width:clamp(68px,13vw,145px);height:auto">
+      <path d="M80 10 A60 60 0 1 1 80 150 A40 40 0 1 0 80 10Z" fill="url(#moonGrad)" filter="url(#moonGlow)"/>
+      <path d="M80 10 A60 60 0 1 1 80 150 A40 40 0 1 0 80 10Z" fill="url(#moonLattice)" opacity=".6"/>
+      <polygon points="80,4 82,10 88,10 83,14 85,20 80,16 75,20 77,14 72,10 78,10" fill="#FFE082" opacity=".9"/>
+    </svg>
+  </div>
+
+  <!-- LEFT LANTERNS -->
+  <div class="cv-lantern-group l">
+    <div class="cv-hang">
+      <div class="cv-chain" style="height:clamp(28px,6.5vw,68px)"></div>
+      <svg viewBox="0 0 54 95" style="width:clamp(26px,5vw,50px);height:auto">
+        <path d="M15 14 Q27 6 39 14 L38 20 Q27 14 16 20Z" fill="#C9960A"/>
+        <rect x="23" y="4" width="8" height="12" rx="2" fill="#B87333"/>
+        <path d="M14 22 Q8 48 12 72 Q27 80 42 72 Q46 48 40 22 Q27 18 14 22Z" fill="url(#lg1)" filter="url(#lglow)"/>
+        <line x1="27" y1="18" x2="27" y2="80" stroke="rgba(180,120,0,.3)" stroke-width=".8"/>
+        <line x1="10" y1="47" x2="44" y2="47" stroke="rgba(180,120,0,.3)" stroke-width=".8"/>
+        <path d="M17 74 Q27 82 37 74 L35 80 Q27 87 19 80Z" fill="#C9960A"/>
+        <ellipse cx="27" cy="48" rx="10" ry="14" fill="rgba(255,230,80,.18)"/>
+      </svg>
+    </div>
+    <div class="cv-hang">
+      <div class="cv-chain" style="height:clamp(18px,3.5vw,46px)"></div>
+      <svg viewBox="0 0 54 95" style="width:clamp(18px,3.5vw,36px);height:auto">
+        <path d="M15 14 Q27 6 39 14 L38 20 Q27 14 16 20Z" fill="#C9960A"/>
+        <rect x="23" y="4" width="8" height="12" rx="2" fill="#B87333"/>
+        <path d="M14 22 Q8 48 12 72 Q27 80 42 72 Q46 48 40 22 Q27 18 14 22Z" fill="url(#lg1)" filter="url(#lglow)"/>
+        <path d="M17 74 Q27 82 37 74 L35 80 Q27 87 19 80Z" fill="#C9960A"/>
+      </svg>
+    </div>
+    <div class="cv-hang">
+      <div class="cv-chain" style="height:clamp(12px,2.5vw,34px)"></div>
+      <svg viewBox="0 0 54 95" style="width:clamp(20px,4vw,42px);height:auto">
+        <path d="M15 14 Q27 6 39 14 L38 20 Q27 14 16 20Z" fill="#C9960A"/>
+        <rect x="23" y="4" width="8" height="12" rx="2" fill="#B87333"/>
+        <path d="M14 22 Q8 48 12 72 Q27 80 42 72 Q46 48 40 22 Q27 18 14 22Z" fill="url(#lg1)" filter="url(#lglow)"/>
+        <path d="M17 74 Q27 82 37 74 L35 80 Q27 87 19 80Z" fill="#C9960A"/>
+      </svg>
+    </div>
+    <div class="cv-star" style="top:clamp(18px,5vw,62px);left:clamp(-18px,-3vw,-5px);font-size:clamp(10px,2vw,17px)">✦</div>
+    <div class="cv-star" style="top:clamp(55px,11vw,125px);left:clamp(44px,8.5vw,100px);animation-delay:-1.1s;font-size:clamp(7px,1.3vw,12px)">★</div>
+  </div>
+
+  <!-- RIGHT LANTERNS -->
+  <div class="cv-lantern-group r">
+    <div class="cv-hang">
+      <div class="cv-chain" style="height:clamp(28px,6.5vw,68px)"></div>
+      <svg viewBox="0 0 54 95" style="width:clamp(26px,5vw,50px);height:auto">
+        <path d="M15 14 Q27 6 39 14 L38 20 Q27 14 16 20Z" fill="#C9960A"/>
+        <rect x="23" y="4" width="8" height="12" rx="2" fill="#B87333"/>
+        <path d="M14 22 Q8 48 12 72 Q27 80 42 72 Q46 48 40 22 Q27 18 14 22Z" fill="url(#lg1)" filter="url(#lglow)"/>
+        <line x1="27" y1="18" x2="27" y2="80" stroke="rgba(180,120,0,.3)" stroke-width=".8"/>
+        <line x1="10" y1="47" x2="44" y2="47" stroke="rgba(180,120,0,.3)" stroke-width=".8"/>
+        <path d="M17 74 Q27 82 37 74 L35 80 Q27 87 19 80Z" fill="#C9960A"/>
+        <ellipse cx="27" cy="48" rx="10" ry="14" fill="rgba(255,230,80,.18)"/>
+      </svg>
+    </div>
+    <div class="cv-hang">
+      <div class="cv-chain" style="height:clamp(18px,3.5vw,46px)"></div>
+      <svg viewBox="0 0 54 95" style="width:clamp(18px,3.5vw,36px);height:auto">
+        <path d="M15 14 Q27 6 39 14 L38 20 Q27 14 16 20Z" fill="#C9960A"/>
+        <rect x="23" y="4" width="8" height="12" rx="2" fill="#B87333"/>
+        <path d="M14 22 Q8 48 12 72 Q27 80 42 72 Q46 48 40 22 Q27 18 14 22Z" fill="url(#lg1)" filter="url(#lglow)"/>
+        <path d="M17 74 Q27 82 37 74 L35 80 Q27 87 19 80Z" fill="#C9960A"/>
+      </svg>
+    </div>
+    <div class="cv-hang">
+      <div class="cv-chain" style="height:clamp(12px,2.5vw,34px)"></div>
+      <svg viewBox="0 0 54 95" style="width:clamp(20px,4vw,42px);height:auto">
+        <path d="M15 14 Q27 6 39 14 L38 20 Q27 14 16 20Z" fill="#C9960A"/>
+        <rect x="23" y="4" width="8" height="12" rx="2" fill="#B87333"/>
+        <path d="M14 22 Q8 48 12 72 Q27 80 42 72 Q46 48 40 22 Q27 18 14 22Z" fill="url(#lg1)" filter="url(#lglow)"/>
+        <path d="M17 74 Q27 82 37 74 L35 80 Q27 87 19 80Z" fill="#C9960A"/>
+      </svg>
+    </div>
+    <div class="cv-star" style="top:clamp(18px,5vw,62px);right:clamp(-18px,-3vw,-5px);font-size:clamp(10px,2vw,17px)">✦</div>
+    <div class="cv-star" style="top:clamp(55px,11vw,125px);right:clamp(44px,8.5vw,100px);animation-delay:-.8s;font-size:clamp(7px,1.3vw,12px)">★</div>
+  </div>
+
+  <!-- COVER INNER TEXT + CTA -->
+  <div class="cv-inner">
+    <div class="cv-topline"></div>
+    <p class="cv-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+    <p class="cv-label">✦ Sebuah Persembahan Kecil ✦</p>
+    <h1 class="cv-title">Eid<br>Mubarak</h1>
+    <p class="cv-year">1447 Hijriah</p>
+    <div class="cv-divider">
+      <div class="dl"></div><span class="dg">❋</span><div class="dr"></div>
+    </div>
+    <p class="cv-to">Untukmu, Calon Istriku yang Cantik 🌙</p>
+    <div class="cv-botline"></div>
+
+    <!-- KETUK / SWIPE CTA -->
+    <div id="cv-cta" role="button" tabindex="0" aria-label="Ketuk untuk membuka ucapan">
+      <div class="cv-ring">
+        <span class="cv-icon">🌙</span>
+      </div>
+      <span class="cv-cta-text">Ketuk untuk membuka</span>
+      <span class="cv-swipe-hint">atau swipe ke atas</span>
+    </div>
+  </div>
+</div><!-- /cover -->
+
+
+<!-- ================================================================
+     MAIN CONTENT
+     ================================================================ -->
+<div id="main-content">
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- LEFT CRESCENT -->
+  <div class="moon-left" style="z-index:4">
+    <svg viewBox="0 0 160 160" style="width:clamp(80px,14vw,160px);height:auto">
+      <path d="M80 10 A60 60 0 1 1 80 150 A40 40 0 1 0 80 10Z" fill="url(#moonGrad)" filter="url(#moonGlow)"/>
+      <path d="M80 10 A60 60 0 1 1 80 150 A40 40 0 1 0 80 10Z" fill="url(#moonLattice)" opacity=".6"/>
+      <polygon points="80,4 82,10 88,10 83,14 85,20 80,16 75,20 77,14 72,10 78,10" fill="#FFE082" opacity=".9"/>
+    </svg>
+  </div>
+  <!-- RIGHT CRESCENT -->
+  <div class="moon-right" style="z-index:4">
+    <svg viewBox="0 0 160 160" style="width:clamp(80px,14vw,160px);height:auto">
+      <path d="M80 10 A60 60 0 1 1 80 150 A40 40 0 1 0 80 10Z" fill="url(#moonGrad)" filter="url(#moonGlow)"/>
+      <path d="M80 10 A60 60 0 1 1 80 150 A40 40 0 1 0 80 10Z" fill="url(#moonLattice)" opacity=".6"/>
+      <polygon points="80,4 82,10 88,10 83,14 85,20 80,16 75,20 77,14 72,10 78,10" fill="#FFE082" opacity=".9"/>
+    </svg>
+  </div>
+
+  <!-- LEFT LANTERN GROUP -->
+  <div class="lantern-group left">
+    <div class="hang-lantern" style="margin-top:0">
+      <div class="hang-chain" style="height:clamp(30px,6vw,70px)"></div>
+      <svg viewBox="0 0 54 95" style="width:clamp(28px,5vw,54px);height:auto">
+        <path d="M15 14 Q27 6 39 14 L38 20 Q27 14 16 20Z" fill="#C9960A"/>
+        <rect x="23" y="4" width="8" height="12" rx="2" fill="#B87333"/>
+        <path d="M14 22 Q8 48 12 72 Q27 80 42 72 Q46 48 40 22 Q27 18 14 22Z" fill="url(#lg1)" filter="url(#lglow)"/>
+        <line x1="27" y1="18" x2="27" y2="80" stroke="rgba(180,120,0,.3)" stroke-width=".8"/>
+        <line x1="10" y1="47" x2="44" y2="47" stroke="rgba(180,120,0,.3)" stroke-width=".8"/>
+        <path d="M17 74 Q27 82 37 74 L35 80 Q27 87 19 80Z" fill="#C9960A"/>
+        <ellipse cx="27" cy="48" rx="10" ry="14" fill="rgba(255,230,80,.18)"/>
+      </svg>
+    </div>
+    <div class="hang-lantern">
+      <div class="hang-chain" style="height:clamp(20px,4vw,50px)"></div>
+      <svg viewBox="0 0 54 95" style="width:clamp(20px,3.5vw,38px);height:auto">
+        <path d="M15 14 Q27 6 39 14 L38 20 Q27 14 16 20Z" fill="#C9960A"/>
+        <rect x="23" y="4" width="8" height="12" rx="2" fill="#B87333"/>
+        <path d="M14 22 Q8 48 12 72 Q27 80 42 72 Q46 48 40 22 Q27 18 14 22Z" fill="url(#lg1)" filter="url(#lglow)"/>
+        <path d="M17 74 Q27 82 37 74 L35 80 Q27 87 19 80Z" fill="#C9960A"/>
+      </svg>
+    </div>
+    <div class="hang-lantern">
+      <div class="hang-chain" style="height:clamp(16px,3vw,38px)"></div>
+      <svg viewBox="0 0 54 95" style="width:clamp(22px,4vw,44px);height:auto">
+        <path d="M15 14 Q27 6 39 14 L38 20 Q27 14 16 20Z" fill="#C9960A"/>
+        <rect x="23" y="4" width="8" height="12" rx="2" fill="#B87333"/>
+        <path d="M14 22 Q8 48 12 72 Q27 80 42 72 Q46 48 40 22 Q27 18 14 22Z" fill="url(#lg1)" filter="url(#lglow)"/>
+        <path d="M17 74 Q27 82 37 74 L35 80 Q27 87 19 80Z" fill="#C9960A"/>
+      </svg>
+    </div>
+    <div class="star-ornament" style="position:absolute;top:clamp(20px,5vw,60px);left:clamp(-20px,-3vw,-8px)">✦</div>
+    <div class="star-ornament" style="position:absolute;top:clamp(60px,10vw,120px);left:clamp(50px,9vw,110px);animation-delay:-1.2s;font-size:clamp(8px,1.4vw,13px)">★</div>
+  </div>
+
+  <!-- RIGHT LANTERN GROUP -->
+  <div class="lantern-group right">
+    <div class="hang-lantern" style="margin-top:0">
+      <div class="hang-chain" style="height:clamp(30px,6vw,70px)"></div>
+      <svg viewBox="0 0 54 95" style="width:clamp(28px,5vw,54px);height:auto">
+        <path d="M15 14 Q27 6 39 14 L38 20 Q27 14 16 20Z" fill="#C9960A"/>
+        <rect x="23" y="4" width="8" height="12" rx="2" fill="#B87333"/>
+        <path d="M14 22 Q8 48 12 72 Q27 80 42 72 Q46 48 40 22 Q27 18 14 22Z" fill="url(#lg1)" filter="url(#lglow)"/>
+        <line x1="27" y1="18" x2="27" y2="80" stroke="rgba(180,120,0,.3)" stroke-width=".8"/>
+        <line x1="10" y1="47" x2="44" y2="47" stroke="rgba(180,120,0,.3)" stroke-width=".8"/>
+        <path d="M17 74 Q27 82 37 74 L35 80 Q27 87 19 80Z" fill="#C9960A"/>
+        <ellipse cx="27" cy="48" rx="10" ry="14" fill="rgba(255,230,80,.18)"/>
+      </svg>
+    </div>
+    <div class="hang-lantern">
+      <div class="hang-chain" style="height:clamp(20px,4vw,50px)"></div>
+      <svg viewBox="0 0 54 95" style="width:clamp(20px,3.5vw,38px);height:auto">
+        <path d="M15 14 Q27 6 39 14 L38 20 Q27 14 16 20Z" fill="#C9960A"/>
+        <rect x="23" y="4" width="8" height="12" rx="2" fill="#B87333"/>
+        <path d="M14 22 Q8 48 12 72 Q27 80 42 72 Q46 48 40 22 Q27 18 14 22Z" fill="url(#lg1)" filter="url(#lglow)"/>
+        <path d="M17 74 Q27 82 37 74 L35 80 Q27 87 19 80Z" fill="#C9960A"/>
+      </svg>
+    </div>
+    <div class="hang-lantern">
+      <div class="hang-chain" style="height:clamp(16px,3vw,38px)"></div>
+      <svg viewBox="0 0 54 95" style="width:clamp(22px,4vw,44px);height:auto">
+        <path d="M15 14 Q27 6 39 14 L38 20 Q27 14 16 20Z" fill="#C9960A"/>
+        <rect x="23" y="4" width="8" height="12" rx="2" fill="#B87333"/>
+        <path d="M14 22 Q8 48 12 72 Q27 80 42 72 Q46 48 40 22 Q27 18 14 22Z" fill="url(#lg1)" filter="url(#lglow)"/>
+        <path d="M17 74 Q27 82 37 74 L35 80 Q27 87 19 80Z" fill="#C9960A"/>
+      </svg>
+    </div>
+    <div class="star-ornament" style="position:absolute;top:clamp(20px,5vw,60px);right:clamp(-20px,-3vw,-8px)">✦</div>
+    <div class="star-ornament" style="position:absolute;top:clamp(60px,10vw,120px);right:clamp(50px,9vw,110px);animation-delay:-0.8s;font-size:clamp(8px,1.4vw,13px)">★</div>
+  </div>
+
+  <!-- MOSQUE SVG -->
+  <div class="mosque-wrap">
+    <div class="ground-glow"></div>
+    <svg viewBox="0 0 820 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block">
+      <defs>
+        <radialGradient id="wallGrad" cx="50%" cy="0%">
+          <stop offset="0%" stop-color="#8B5E1A"/>
+          <stop offset="100%" stop-color="#5A3A0A"/>
+        </radialGradient>
+        <radialGradient id="domeGrad" cx="40%" cy="20%">
+          <stop offset="0%" stop-color="#E8C97A"/>
+          <stop offset="50%" stop-color="#C9A84C"/>
+          <stop offset="100%" stop-color="#8B6914"/>
+        </radialGradient>
+        <radialGradient id="doorGlow" cx="50%" cy="50%">
+          <stop offset="0%" stop-color="#FFE082" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#D4A017" stop-opacity="0.2"/>
+        </radialGradient>
+        <filter id="wallGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="brightGlow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="softGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <pattern id="archTile" patternUnits="userSpaceOnUse" width="30" height="30">
+          <path d="M15 2 Q25 2 25 12 L25 28 L5 28 L5 12 Q5 2 15 2Z" fill="none" stroke="rgba(212,160,23,0.15)" stroke-width="0.8"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="380" width="820" height="40" fill="#3A2800" opacity="0.6"/>
+      <rect x="0" y="220" width="180" height="200" fill="url(#wallGrad)" opacity="0.7"/><rect x="0" y="220" width="180" height="200" fill="url(#archTile)"/>
+      <rect x="640" y="220" width="180" height="200" fill="url(#wallGrad)" opacity="0.7"/><rect x="640" y="220" width="180" height="200" fill="url(#archTile)"/>
+      <g filter="url(#softGlow)">
+        <rect x="40" y="80" width="32" height="300" rx="4" fill="url(#wallGrad)"/><rect x="40" y="80" width="32" height="300" fill="url(#archTile)"/>
+        <path d="M56 80 L72 110 L40 110Z" fill="#C9A84C"/>
+        <line x1="56" y1="60" x2="56" y2="82" stroke="#C9A84C" stroke-width="2"/>
+        <polygon points="56,50 59,62 68,62 61,70 63,81 56,73 49,81 51,70 44,62 53,62" fill="#FFE082"/>
+        <path d="M48 150 Q56 140 64 150 L64 180 L48 180Z" fill="rgba(255,210,80,0.25)" stroke="#C9A84C" stroke-width="0.8"/>
+        <path d="M48 200 Q56 190 64 200 L64 230 L48 230Z" fill="rgba(255,210,80,0.2)" stroke="#C9A84C" stroke-width="0.8"/>
+        <rect x="36" y="130" width="40" height="6" rx="2" fill="#C9A84C" opacity="0.8"/>
+        <rect x="36" y="260" width="40" height="5" rx="2" fill="#C9A84C" opacity="0.6"/>
+      </g>
+      <g filter="url(#softGlow)">
+        <rect x="748" y="80" width="32" height="300" rx="4" fill="url(#wallGrad)"/><rect x="748" y="80" width="32" height="300" fill="url(#archTile)"/>
+        <path d="M764 80 L780 110 L748 110Z" fill="#C9A84C"/>
+        <line x1="764" y1="60" x2="764" y2="82" stroke="#C9A84C" stroke-width="2"/>
+        <polygon points="764,50 767,62 776,62 769,70 771,81 764,73 757,81 759,70 752,62 761,62" fill="#FFE082"/>
+        <path d="M756 150 Q764 140 772 150 L772 180 L756 180Z" fill="rgba(255,210,80,0.25)" stroke="#C9A84C" stroke-width="0.8"/>
+        <path d="M756 200 Q764 190 772 200 L772 230 L756 230Z" fill="rgba(255,210,80,0.2)" stroke="#C9A84C" stroke-width="0.8"/>
+        <rect x="744" y="130" width="40" height="6" rx="2" fill="#C9A84C" opacity="0.8"/>
+        <rect x="744" y="260" width="40" height="5" rx="2" fill="#C9A84C" opacity="0.6"/>
+      </g>
+      <rect x="150" y="180" width="520" height="220" rx="0" fill="url(#wallGrad)" filter="url(#wallGlow)"/><rect x="150" y="180" width="520" height="220" fill="url(#archTile)"/>
+      <g filter="url(#softGlow)">
+        <rect x="165" y="100" width="28" height="280" rx="3" fill="url(#wallGrad)"/>
+        <path d="M179 100 L193 126 L165 126Z" fill="#C9A84C"/>
+        <line x1="179" y1="82" x2="179" y2="102" stroke="#C9A84C" stroke-width="1.8"/>
+        <polygon points="179,72 182,83 190,83 184,90 186,100 179,93 172,100 174,90 168,83 176,83" fill="#FFE082"/>
+        <path d="M168 155 Q179 146 190 155 L190 180 L168 180Z" fill="rgba(255,210,80,0.3)" stroke="#C9A84C" stroke-width="0.8"/>
+        <rect x="161" y="140" width="36" height="5" rx="2" fill="#C9A84C" opacity="0.7"/>
+        <rect x="161" y="230" width="36" height="4" rx="2" fill="#C9A84C" opacity="0.5"/>
+      </g>
+      <g filter="url(#softGlow)">
+        <rect x="627" y="100" width="28" height="280" rx="3" fill="url(#wallGrad)"/>
+        <path d="M641 100 L655 126 L627 126Z" fill="#C9A84C"/>
+        <line x1="641" y1="82" x2="641" y2="102" stroke="#C9A84C" stroke-width="1.8"/>
+        <polygon points="641,72 644,83 652,83 646,90 648,100 641,93 634,100 636,90 630,83 638,83" fill="#FFE082"/>
+        <path d="M630 155 Q641 146 652 155 L652 180 L630 180Z" fill="rgba(255,210,80,0.3)" stroke="#C9A84C" stroke-width="0.8"/>
+        <rect x="623" y="140" width="36" height="5" rx="2" fill="#C9A84C" opacity="0.7"/>
+        <rect x="623" y="230" width="36" height="4" rx="2" fill="#C9A84C" opacity="0.5"/>
+      </g>
+      <g filter="url(#softGlow)">
+        <ellipse cx="270" cy="178" rx="48" ry="14" fill="#8B6914" opacity="0.5"/>
+        <path d="M222 178 Q226 130 270 118 Q314 130 318 178Z" fill="url(#domeGrad)"/>
+        <line x1="270" y1="102" x2="270" y2="120" stroke="#C9A84C" stroke-width="1.5"/>
+        <polygon points="270,94 272,103 280,103 274,108 276,117 270,112 264,117 266,108 260,103 268,103" fill="#FFE082"/>
+        <ellipse cx="550" cy="178" rx="48" ry="14" fill="#8B6914" opacity="0.5"/>
+        <path d="M502 178 Q506 130 550 118 Q594 130 598 178Z" fill="url(#domeGrad)"/>
+        <line x1="550" y1="102" x2="550" y2="120" stroke="#C9A84C" stroke-width="1.5"/>
+        <polygon points="550,94 552,103 560,103 554,108 556,117 550,112 544,117 546,108 540,103 548,103" fill="#FFE082"/>
+      </g>
+      <g filter="url(#brightGlow)">
+        <ellipse cx="410" cy="155" rx="90" ry="22" fill="#7A4F1A" opacity="0.6"/>
+        <path d="M320 155 Q326 58 410 40 Q494 58 500 155Z" fill="url(#domeGrad)"/>
+        <path d="M365 155 Q368 72 410 58 Q452 72 455 155" fill="none" stroke="rgba(180,120,0,0.2)" stroke-width="0.6"/>
+        <line x1="410" y1="42" x2="410" y2="155" stroke="rgba(180,120,0,0.2)" stroke-width="0.6"/>
+        <line x1="410" y1="22" x2="410" y2="42" stroke="#C9A84C" stroke-width="2"/>
+        <path d="M410 12 A14 14 0 1 1 410 40 A10 10 0 1 0 410 12Z" fill="#FFE082" opacity="0.95"/>
+      </g>
+      <path d="M350 400 L350 250 Q410 210 470 250 L470 400Z" fill="rgba(20,14,4,0.7)" stroke="#C9A84C" stroke-width="1.2"/>
+      <path d="M355 400 L355 254 Q410 218 465 254 L465 400Z" fill="url(#doorGlow)" opacity="0.8"/>
+      <path d="M360 400 L360 258 Q410 224 460 258 L460 400" fill="none" stroke="rgba(212,160,23,0.3)" stroke-width="0.8"/>
+      <g opacity="0.85">
+        <path d="M200 400 L200 280 Q225 260 250 280 L250 400Z" fill="rgba(20,14,4,0.55)" stroke="#C9A84C" stroke-width="0.8"/>
+        <path d="M255 400 L255 285 Q280 265 305 285 L305 400Z" fill="rgba(20,14,4,0.55)" stroke="#C9A84C" stroke-width="0.8"/>
+        <path d="M515 400 L515 285 Q540 265 565 285 L565 400Z" fill="rgba(20,14,4,0.55)" stroke="#C9A84C" stroke-width="0.8"/>
+        <path d="M570 400 L570 280 Q595 260 620 280 L620 400Z" fill="rgba(20,14,4,0.55)" stroke="#C9A84C" stroke-width="0.8"/>
+      </g>
+      <line x1="150" y1="280" x2="670" y2="280" stroke="#C9A84C" stroke-width="1.2" opacity="0.5"/>
+      <g>
+        <path d="M220 210 Q237 196 254 210 L254 240 L220 240Z" fill="rgba(255,210,80,0.2)" stroke="#C9A84C" stroke-width="0.8"/>
+        <path d="M290 210 Q307 196 324 210 L324 240 L290 240Z" fill="rgba(255,210,80,0.2)" stroke="#C9A84C" stroke-width="0.8"/>
+        <path d="M496 210 Q513 196 530 210 L530 240 L496 240Z" fill="rgba(255,210,80,0.2)" stroke="#C9A84C" stroke-width="0.8"/>
+        <path d="M566 210 Q583 196 600 210 L600 240 L566 240Z" fill="rgba(255,210,80,0.2)" stroke="#C9A84C" stroke-width="0.8"/>
+      </g>
+      <g fill="rgba(20,12,2,0.75)" opacity="0.9">
+        <ellipse cx="300" cy="396" rx="9" ry="16"/>
+        <ellipse cx="320" cy="393" rx="8" ry="14"/>
+        <ellipse cx="340" cy="397" rx="7" ry="12"/>
+        <ellipse cx="480" cy="396" rx="9" ry="16"/>
+        <ellipse cx="500" cy="393" rx="8" ry="14"/>
+        <ellipse cx="520" cy="397" rx="7" ry="12"/>
+        <ellipse cx="200" cy="396" rx="8" ry="15"/>
+        <ellipse cx="618" cy="396" rx="8" ry="15"/>
+      </g>
+      <ellipse cx="410" cy="400" rx="220" ry="20" fill="rgba(212,160,23,0.12)" filter="url(#brightGlow)"/>
+      <circle cx="410" cy="30" r="18" fill="#FFF8DC" opacity="0.85" filter="url(#brightGlow)"/>
+      <circle cx="418" cy="26" r="14" fill="#0a1f12" opacity="0.85"/>
+    </svg>
+  </div>
+
+  <!-- HERO TEXT -->
+  <div class="hero-text" style="position:relative;z-index:5;padding-bottom:clamp(220px,38vw,370px)">
+    <p class="hero-top-label">✦ Selamat Hari Raya Idul Fitri 1447 H ✦</p>
+    <h1 class="hero-title">Eid Mubarak</h1>
+    <p class="hero-sub">— Untuk cantikku imutku darlingku, Belahan Jiwaku —</p>
+    <div class="hero-divider">
+      <div class="hline"></div>
+      <span class="gem">❋</span>
+      <div class="hline r"></div>
+    </div>
+    <p class="hero-name">Taqabbalallahu Minna wa Minkum 🌙</p>
+  </div>
+
+  <div class="scroll-down">
+    <span>Gulir ke bawah</span>
+    <span style="font-size:18px">↓</span>
+  </div>
+</section>
+
+<!-- ===================== LETTER ===================== -->
+<section class="letter-section">
+  <div class="section-inner">
+    <div class="frame-box reveal">
+      <span class="section-tag">— Sebuah surat kecil, dengan cinta yang besar —</span>
+      <h2 class="letter-heading">
+        Kepada <em>calon istri ku</em>,<br>
+        Yang Membuatku Percaya<br>
+        pada Doa yang Dijawab
+      </h2>
+      <p class="letter-p">Di hari yang fitri ini, aku ingin cantik tahu satu hal — bahwa <strong>kehadiranmu dalam hidupku</strong> adalah anugerah yang tidak pernah aku bayangkan bisa seindah ini sama cantik.</p>
+      <p class="letter-p">Setiap sholat, setiap doa, ada nama cantik yang selalu aku bawa. Bukan karena aku meminta, tapi karena hati ini <strong>tidak bisa tidak menyebut nama cantik agar direstukannya</strong>.</p>
+      <p class="letter-p">Di hari lebaran yang penuh kemenangan ini, aku hanya ingin bilang — <strong>terima kasih sudah ada</strong>. Terima kasih sudah menjadi alasan aku terus berusaha menjadi versi terbaik dari diriku.</p>
+      <p class="letter-p">Semoga kelak, lebaran kita rayakan bersama. Dalam satu rumah, satu keluarga, <strong>satu cinta yang diridhoi-Nya</strong>.</p>
+      <p class="letter-p">Taqabbalallahu minna wa minkum.<br>Mohon maaf lahir dan batin, cantik ku cintaku, jujur aku sedih ingin peyuk cantiku. 🌙</p>
+      <div class="letter-sign">
+        <small>Dengan sepenuh hati</small>
+        Dari yang selalu merindukan ci cantiku
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AYAT ===================== -->
+<section class="ayat-section">
+  <div class="reveal">
+    <p class="ayat-arabic">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا</p>
+    <p class="ayat-tr">"Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri supaya kamu cenderung dan merasa tenteram kepadanya…"</p>
+    <p class="ayat-ref">Q.S. Ar-Rum : 21</p>
+  </div>
+</section>
+
+<!-- ===================== WISHES ===================== -->
+<section class="wishes-section">
+  <p class="wishes-label reveal">✦ Doa-Doaku Untukmu ✦</p>
+  <div class="wishes-grid">
+    <div class="w-card reveal"><span class="w-icon">🌙</span><div class="w-title">Keberkahan</div><div class="w-desc">Semoga setiap langkah nya cantik selalu diiringi cahaya dan berkah dari-Nya</div></div>
+    <div class="w-card reveal"><span class="w-icon">💛</span><div class="w-title">Kebahagiaan</div><div class="w-desc">Semoga senyum nya cantik ga pernah pudar dan hatimu selalu tenang</div></div>
+    <div class="w-card reveal"><span class="w-icon">🤲</span><div class="w-title">Doa Dikabulkan</div><div class="w-desc">Semoga Allah mengabulkan setiap doa terbaik yang cantik selama ini panjatkan</div></div>
+    <div class="w-card reveal"><span class="w-icon">🌸</span><div class="w-title">Masa Depan Indah</div><div class="w-desc">Semoga jalan di depanmu selalu penuh warna dan penuh cinta</div></div>
+    <div class="w-card reveal"><span class="w-icon">💫</span><div class="w-title">Kesehatan</div><div class="w-desc">Semoga tubuh dan jiwa nya cantik selalu sehat, kuat, dan bersemangat</div></div>
+    <div class="w-card reveal"><span class="w-icon">🕌</span><div class="w-title">Keimanan</div><div class="w-desc">Semoga iman kita terus tumbuh dan dipertemukan dalam ridho-Nya</div></div>
+  </div>
+</section>
+
+<!-- ===================== COUNTDOWN ===================== -->
+<section class="countdown-section">
+  <h3 class="cd-title reveal">✨ Menghitung Hari Menuju Eid al-Fitr 1447 H ✨</h3>
+  <div class="cd-wrap reveal" id="cd"></div>
+</section>
+
+<!-- ===================== CLOSING ===================== -->
+<section class="closing-section">
+  <div class="reveal">
+    <h2 class="closing-main">
+      Eid Mubarak
+      <em>cantik adalah jawabannya 🌙</em>
+    </h2>
+    <p class="closing-sub">Semoga Ramadan ini menjadi awal dari segalanya — dan Eid ini menjadi kenangan terindah yang kita ceritakan nanti.</p>
+    <button class="btn-love" onclick="showHearts()">💛 Kirim Cinta Balik</button>
+  </div>
+  <div class="bottom-line"></div>
+</section>
+
+</div><!-- /main-content -->
+
+
+<script>
+/* ── STARS ───────────────────────────────── */
+const cv = document.getElementById('stars');
+const cx = cv.getContext('2d');
+let W, H, stars = [];
+function rsz() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+function mkStars() {
+  stars = Array.from({length:160}, () => ({
+    x:Math.random()*W, y:Math.random()*H,
+    r:Math.random()*1.4+.2,
+    p:Math.random()*Math.PI*2,
+    sp:Math.random()*.004+.002
+  }));
+}
+function drawStars(t) {
+  cx.clearRect(0,0,W,H);
+  stars.forEach(s => {
+    const a = .3 + .7*Math.sin(t*s.sp+s.p);
+    cx.beginPath(); cx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    cx.fillStyle = `rgba(240,192,64,${a})`; cx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+rsz(); mkStars(); requestAnimationFrame(drawStars);
+window.addEventListener('resize', () => { rsz(); mkStars(); });
+
+/* ── COVER OPEN ──────────────────────────── */
+const coverEl = document.getElementById('cover');
+const mainEl  = document.getElementById('main-content');
+let opened = false;
+
+function openCover() {
+  if (opened) return;
+  opened = true;
+
+  /* slide cover up */
+  coverEl.classList.add('opening');
+
+  /* after animation finishes → hide cover, reveal main */
+  setTimeout(() => {
+    coverEl.style.display = 'none';
+    document.body.classList.add('unlocked');
+    mainEl.classList.add('visible');
+  }, 1050);
+}
+
+/* tap / click anywhere on cover */
+coverEl.addEventListener('click', openCover);
+
+/* keyboard (accessibility) */
+document.getElementById('cv-cta').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') openCover();
+});
+
+/* swipe up on cover */
+let touchStartY = null;
+coverEl.addEventListener('touchstart', e => {
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+coverEl.addEventListener('touchend', e => {
+  if (touchStartY === null) return;
+  const delta = touchStartY - e.changedTouches[0].clientY;
+  if (delta > 50) openCover();   /* swipe up ≥ 50px */
+  touchStartY = null;
+}, { passive: true });
+
+/* ── SCROLL REVEAL ───────────────────────── */
+const io = new IntersectionObserver(
+  es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); }),
+  { threshold: .13 }
+);
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ── COUNTDOWN ───────────────────────────── */
+function tick() {
+  const eid  = new Date('2025-03-30T00:00:00');
+  const diff = eid - Date.now();
+  const el   = document.getElementById('cd');
+  if (!el) return;
+  if (diff <= 0) {
+    el.innerHTML = `<p class="cd-done">🎉 Selamat Hari Raya! Taqabbalallahu Minna wa Minkum 🌙</p>`;
+    return;
+  }
+  const p = n => String(n).padStart(2,'0');
+  const d = Math.floor(diff/86400000),
+        h = Math.floor((diff%86400000)/3600000),
+        m = Math.floor((diff%3600000)/60000),
+        s = Math.floor((diff%60000)/1000);
+  el.innerHTML = `
+    <div class="cd-box"><div class="cd-num">${p(d)}</div><div class="cd-lbl">Hari</div></div>
+    <div class="cd-sep">:</div>
+    <div class="cd-box"><div class="cd-num">${p(h)}</div><div class="cd-lbl">Jam</div></div>
+    <div class="cd-sep">:</div>
+    <div class="cd-box"><div class="cd-num">${p(m)}</div><div class="cd-lbl">Menit</div></div>
+    <div class="cd-sep">:</div>
+    <div class="cd-box"><div class="cd-num">${p(s)}</div><div class="cd-lbl">Detik</div></div>`;
+}
+tick(); setInterval(tick, 1000);
+
+/* ── HEARTS RAIN ─────────────────────────── */
+function showHearts() {
+  const c  = document.getElementById('hearts-rain');
+  c.style.display = 'block';
+  const it = ['💛','🌙','✨','💫','🌸','❤️','🤍','⭐','🕌'];
+  let n = 0;
+  const iv = setInterval(() => {
+    if (n++ >= 70) {
+      clearInterval(iv);
+      setTimeout(() => c.style.display='none', 5000);
+      return;
+    }
+    const h = document.createElement('div');
+    h.className = 'h-particle';
+    h.textContent = it[Math.floor(Math.random()*it.length)];
+    h.style.left = Math.random()*100 + 'vw';
+    h.style.fontSize = (14+Math.random()*22)+'px';
+    const dur = 3+Math.random()*3;
+    h.style.animation = `hFall ${dur}s linear forwards`;
+    c.appendChild(h);
+    setTimeout(() => h.remove(), dur*1000+500);
+  }, 75);
+}
+</script>
+</body>
+</html>
